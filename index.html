@@ -127,8 +127,6 @@
         <span>Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).</span>
       </label>
       <button type="submit" class="btn">Gauti mano sąrašą</button>
-      <p class="thanks" id="thanks">Ačiū! Netrukus atsiųsime jūsų sąrašą.</p>
-      <p class="error" id="error">Nepavyko išsiųsti. Bandykite dar kartą arba rašykite info@movely.lt.</p>
     </form>
   </div>
 
@@ -175,22 +173,5 @@
   </div>
 </footer>
 
-<script>
-  document.getElementById('signup').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var form = this, btn = form.querySelector('button');
-    btn.disabled = true;
-    fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), mode: 'no-cors' })
-      .then(function () {
-        document.getElementById('thanks').style.display = 'block';
-        document.getElementById('error').style.display = 'none';
-        form.reset();
-      })
-      .catch(function () {
-        document.getElementById('error').style.display = 'block';
-        btn.disabled = false;
-      });
-  });
-</script>
 </body>
 </html>
