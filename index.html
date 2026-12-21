@@ -95,7 +95,7 @@
       </div>
     </div>
 
-    <form id="signup" action="https://eocampaign1.com/form/96077088-fd69-11f1-a2c6-3b1e56587807" method="post">
+    <form id="signup" action="https://eocampaign1.com/form/96077088-fd69-11f1-a2c6-3b1e56587807" method="post" target="eo_frame">
       <h2>Gaukite savo persikraustymo sąrašą</h2>
       <label>Vardas (nebūtina)
         <input type="text" name="field_3" autocomplete="given-name">
@@ -127,7 +127,9 @@
         <span>Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).</span>
       </label>
       <button type="submit" class="btn">Gauti mano sąrašą</button>
+      <p class="thanks" id="thanks">Ačiū! Netrukus atsiųsime jūsų sąrašą.</p>
     </form>
+    <iframe name="eo_frame" id="eo_frame" title="" aria-hidden="true" tabindex="-1" style="display:none"></iframe>
   </div>
 
   <section id="sarasas" class="list">
@@ -173,5 +175,21 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    var form = document.getElementById('signup'), frame = document.getElementById('eo_frame'), sent = false;
+    form.addEventListener('submit', function () {
+      sent = true;
+      form.querySelector('button').disabled = true;
+    });
+    frame.addEventListener('load', function () {
+      if (!sent) return;
+      document.getElementById('thanks').style.display = 'block';
+      form.reset();
+      form.querySelector('button').disabled = false;
+      sent = false;
+    });
+  })();
+</script>
 </body>
 </html>
