@@ -1,8 +1,169 @@
 <!doctype html>
 <html lang="lt">
-<head><meta charset="utf-8"><title>Movely – netrukus</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:80px">
-<h1>Movely</h1>
-<p>Persikraustymas be rūpesčių. Netrukus.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movely – persikraustymas be rūpesčių</title>
+<meta name="description" content="Persikraustote? Elektra, internetas, draudimas ir visos sutartys vienoje vietoje. Nemokamas persikraustymo sąrašas ir priminimai.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0F4C45;--amber:#F2A33A;--soft:#E4EEEA;--bg:#F7F6F2;--ink:#13201E;--muted:#4A5654;--line:#CDD6D3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.5}
+  a{color:var(--green)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo span{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--green)}
+  nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:600}
+  nav a{color:var(--ink);text-decoration:none}
+  nav a:hover{color:var(--green)}
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:72px}
+  .hero-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
+  .pill{align-self:flex-start;background:var(--soft);color:var(--green);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px}
+  h1{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+  .lead{margin:0;font-size:19px;line-height:1.6;color:#3E4A48}
+  .ticks{display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:600;color:#3E4A48}
+  form{flex:1 1 380px;min-width:0;background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(19,32,30,.06)}
+  form h2{margin:0;font-size:22px;font-weight:800}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  input,select,button{font:inherit}
+  input[type=date],input[type=email],select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+  .consent{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;font-weight:500;color:var(--muted)}
+  .consent input{width:20px;height:20px;margin-top:1px;flex:none}
+  .btn{height:52px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  .btn:hover{background:#0A3530}
+  .thanks{display:none;margin:0;font-size:15px;font-weight:600;color:var(--green)}
+  section h2{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em}
+  .list{background:#fff;padding:72px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+  .card{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+  .card strong{font-size:17px}
+  .card span{font-size:15px;color:var(--muted)}
+  .how{padding-top:72px;padding-bottom:72px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+  .step{display:flex;flex-direction:column;gap:10px}
+  .num{width:44px;height:44px;border-radius:12px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .step strong{font-size:19px}
+  .step span{font-size:16px;color:var(--muted)}
+  .partners{padding-bottom:72px}
+  .band{background:var(--green);color:#fff;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .band div{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .band strong{font-size:22px}
+  .band span{font-size:16px;color:#D6E6E1}
+  .btn-amber{background:var(--amber);color:var(--ink);font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px;text-decoration:none}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Movely pradžia">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#0F4C45"/>
+        <path d="M11 47 V30 L21.5 21 L32 30 V47 M32 30 L42.5 21 L53 30 V47" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="42.5" cy="38" r="3.6" fill="#F2A33A"/>
+      </svg>
+      <span>movely</span>
+    </a>
+    <nav>
+      <a href="#kaip">Kaip tai veikia</a>
+      <a href="#sarasas">Kontrolinis sąrašas</a>
+      <a href="#partneriams">Partneriams</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <span class="pill">Nemokamai naujakuriams ir nuomininkams</span>
+      <h1>Persikraustote? Sutvarkykite viską vienoje vietoje.</h1>
+      <p class="lead">Elektra, internetas, draudimas ir visos sutartys: vienas aiškus sąrašas, paprasti žingsniai ir priminimai laiku.</p>
+      <div class="ticks">
+        <span>✓ Užtrunka 2 minutes</span>
+        <span>✓ Jokių skambučių</span>
+        <span>✓ Visada nemokama</span>
+      </div>
+    </div>
+
+    <form id="signup">
+      <h2>Gaukite savo persikraustymo sąrašą</h2>
+      <label>Persikraustymo data
+        <input type="date" name="date" required>
+      </label>
+      <label>Miestas
+        <select name="city">
+          <option>Vilnius</option><option>Kaunas</option><option>Klaipėda</option><option>Kitas miestas</option>
+        </select>
+      </label>
+      <label>El. paštas
+        <input type="email" name="email" placeholder="vardas@pastas.lt" required>
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui.
+      </label>
+      <button type="submit" class="btn">Gauti mano sąrašą</button>
+      <p class="thanks" id="thanks">Ačiū! Netrukus atsiųsime jūsų sąrašą.</p>
+    </form>
+  </div>
+
+  <section id="sarasas" class="list">
+    <div class="wrap">
+      <h2>Ką padėsime sutvarkyti</h2>
+      <div class="grid">
+        <div class="card"><strong>Elektra</strong><span>Palyginkite tiekėjus ir pasirašykite sutartį internetu.</span></div>
+        <div class="card"><strong>Internetas ir TV</strong><span>Pasiūlymai, galimi būtent jūsų adresu.</span></div>
+        <div class="card"><strong>Būsto draudimas</strong><span>Kelių draudikų kainos vienoje vietoje.</span></div>
+        <div class="card"><strong>Namo administratorius</strong><span>Ką pranešti ir kokių dokumentų reikia.</span></div>
+        <div class="card"><strong>Skaitiklių rodmenys</strong><span>Priminimas užfiksuoti rodmenis įsikraustymo dieną.</span></div>
+        <div class="card"><strong>Vanduo ir šildymas</strong><span>Sutarčių perrašymas jūsų mieste, žingsnis po žingsnio.</span></div>
+        <div class="card"><strong>Gyvenamoji vieta</strong><span>Kaip deklaruoti naują adresą internetu.</span></div>
+        <div class="card"><strong>Perkraustymas ir valymas</strong><span>Patikimų įmonių pasiūlymai, kai jų reikia.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kaip" class="wrap how">
+    <h2>Kaip tai veikia</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><strong>Įveskite datą ir miestą</strong><span>Sudarysime sąrašą pagal jūsų situaciją.</span></div>
+      <div class="step"><span class="num">2</span><strong>Pasirinkite paslaugas</strong><span>Palyginkite pasiūlymus ir užsisakykite keliais paspaudimais.</span></div>
+      <div class="step"><span class="num">3</span><strong>Gaukite priminimus</strong><span>Laiku priminsime apie visa kita, kad nieko nepamirštumėte.</span></div>
+    </div>
+  </section>
+
+  <section id="partneriams" class="wrap partners">
+    <div class="band">
+      <div>
+        <strong>Nemokama jums. Visada.</strong>
+        <span>Partnerių pasiūlymus visada aiškiai pažymime.</span>
+      </div>
+      <a href="mailto:info@movely.lt?subject=Partneryst%C4%97" class="btn-amber">Tapti partneriu</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Movely · movely.lt</span>
+    <span><a href="mailto:info@movely.lt">info@movely.lt</a> · Privatumo politika</span>
+  </div>
+</footer>
+
+<script>
+  // Temporary: shows a thank-you message. Will be connected to EmailOctopus next.
+  document.getElementById('signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('thanks').style.display = 'block';
+    this.querySelector('button').disabled = true;
+  });
+</script>
 </body>
 </html>
