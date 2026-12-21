@@ -31,11 +31,14 @@
   form h2{margin:0;font-size:22px;font-weight:800}
   label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
   input,select,button{font:inherit}
-  input[type=date],input[type=email],select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=date],input[type=email],select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
   .consent{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;font-weight:500;color:var(--muted)}
   .consent input{width:20px;height:20px;margin-top:1px;flex:none}
   .btn{height:52px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
   .btn:hover{background:#0A3530}
+  .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .error{display:none;margin:0;font-size:15px;font-weight:600;color:#B42318}
+  form{position:relative}
   .thanks{display:none;margin:0;font-size:15px;font-weight:600;color:var(--green)}
   section h2{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em}
   .list{background:#fff;padding:72px 0}
@@ -92,25 +95,40 @@
       </div>
     </div>
 
-    <form id="signup">
+    <form id="signup" action="https://eocampaign1.com/form/96077088-fd69-11f1-a2c6-3b1e56587807" method="post">
       <h2>Gaukite savo persikraustymo sąrašą</h2>
-      <label>Persikraustymo data
-        <input type="date" name="date" required>
-      </label>
-      <label>Miestas
-        <select name="city">
-          <option>Vilnius</option><option>Kaunas</option><option>Klaipėda</option><option>Kitas miestas</option>
-        </select>
+      <label>Vardas (nebūtina)
+        <input type="text" name="field_3" autocomplete="given-name">
       </label>
       <label>El. paštas
-        <input type="email" name="email" placeholder="vardas@pastas.lt" required>
+        <input type="email" name="field_0" placeholder="vardas@pastas.lt" autocomplete="email" required>
       </label>
+      <label>Persikraustymo data
+        <input type="date" name="field_4" required>
+      </label>
+      <label>Miestas
+        <select name="field_5" required>
+          <option>Vilnius</option><option>Kaunas</option><option>Klaipėda</option><option>Šiauliai</option><option>Panevėžys</option><option>Kitas miestas</option>
+        </select>
+      </label>
+      <div class="row2">
+        <label>Perkate ar nuomojatės?
+          <select name="field_6" required><option>Perku</option><option>Nuomojuosi</option></select>
+        </label>
+        <label>Butas ar namas?
+          <select name="field_7" required><option>Butas</option><option>Namas</option></select>
+        </label>
+      </div>
+      <div aria-hidden="true" style="position:absolute;left:-5000px">
+        <input type="text" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="off" value="">
+      </div>
       <label class="consent">
-        <input type="checkbox" name="consent" required>
-        Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).
+        <input type="checkbox" required>
+        <span>Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).</span>
       </label>
       <button type="submit" class="btn">Gauti mano sąrašą</button>
       <p class="thanks" id="thanks">Ačiū! Netrukus atsiųsime jūsų sąrašą.</p>
+      <p class="error" id="error">Nepavyko išsiųsti. Bandykite dar kartą arba rašykite info@movely.lt.</p>
     </form>
   </div>
 
@@ -158,11 +176,20 @@
 </footer>
 
 <script>
-  // Temporary: shows a thank-you message. Will be connected to EmailOctopus next.
   document.getElementById('signup').addEventListener('submit', function (e) {
     e.preventDefault();
-    document.getElementById('thanks').style.display = 'block';
-    this.querySelector('button').disabled = true;
+    var form = this, btn = form.querySelector('button');
+    btn.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+      .then(function () {
+        document.getElementById('thanks').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+        form.reset();
+      })
+      .catch(function () {
+        document.getElementById('error').style.display = 'block';
+        btn.disabled = false;
+      });
   });
 </script>
 </body>
