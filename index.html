@@ -180,7 +180,7 @@
     e.preventDefault();
     var form = this, btn = form.querySelector('button');
     btn.disabled = true;
-    fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+    fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), mode: 'no-cors' })
       .then(function () {
         document.getElementById('thanks').style.display = 'block';
         document.getElementById('error').style.display = 'none';
