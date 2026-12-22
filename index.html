@@ -39,6 +39,16 @@
   .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
   .error{display:none;margin:0;font-size:15px;font-weight:600;color:#B42318}
   form{position:relative}
+
+  .signup-card{flex:1 1 380px;min-width:0;background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(19,32,30,.06)}
+  .signup-card h2{margin:0;font-size:22px;font-weight:800}
+  .consent-note{margin:0;font-size:13px;color:var(--muted)}
+  .signup-card .emailoctopus-form-wrapper{padding:0!important;margin:0!important;background:none!important}
+  .signup-card .emailoctopus-form-wrapper *{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+  .signup-card .emailoctopus-form-wrapper input.form-control,.signup-card .emailoctopus-form-wrapper input[type=text],.signup-card .emailoctopus-form-wrapper input[type=email],.signup-card .emailoctopus-form-wrapper input[type=date]{height:48px!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:0 14px!important;font-size:16px!important;color:var(--ink)!important;background:#fff!important;box-shadow:none!important}
+  .signup-card .emailoctopus-form-wrapper [type=submit]{height:52px!important;border:0!important;border-radius:12px!important;background:var(--green)!important;color:#fff!important;font-size:16px!important;font-weight:700!important;cursor:pointer}
+  .signup-card .emailoctopus-form-wrapper [type=submit]:hover{background:#0A3530!important}
+  .signup-card .emailoctopus-form-wrapper .emailoctopus-success-message,.signup-card .emailoctopus-form-wrapper .emailoctopus-error-message{font-weight:600;color:var(--green)}
   .thanks{display:none;margin:0;font-size:15px;font-weight:600;color:var(--green)}
   section h2{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em}
   .list{background:#fff;padding:72px 0}
@@ -95,41 +105,11 @@
       </div>
     </div>
 
-    <form id="signup" action="https://eocampaign1.com/form/96077088-fd69-11f1-a2c6-3b1e56587807" method="post" target="eo_frame">
+    <div class="signup-card" id="signup">
       <h2>Gaukite savo persikraustymo sąrašą</h2>
-      <label>Vardas (nebūtina)
-        <input type="text" name="field_3" autocomplete="given-name">
-      </label>
-      <label>El. paštas
-        <input type="email" name="field_0" placeholder="vardas@pastas.lt" autocomplete="email" required>
-      </label>
-      <label>Persikraustymo data
-        <input type="date" name="field_4" required>
-      </label>
-      <label>Miestas
-        <select name="field_5" required>
-          <option>Vilnius</option><option>Kaunas</option><option>Klaipėda</option><option>Šiauliai</option><option>Panevėžys</option><option>Kitas miestas</option>
-        </select>
-      </label>
-      <div class="row2">
-        <label>Perkate ar nuomojatės?
-          <select name="field_6" required><option>Perku</option><option>Nuomojuosi</option></select>
-        </label>
-        <label>Butas ar namas?
-          <select name="field_7" required><option>Butas</option><option>Namas</option></select>
-        </label>
-      </div>
-      <div aria-hidden="true" style="position:absolute;left:-5000px">
-        <input type="text" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="off" value="">
-      </div>
-      <label class="consent">
-        <input type="checkbox" required>
-        <span>Sutinku gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).</span>
-      </label>
-      <button type="submit" class="btn">Gauti mano sąrašą</button>
-      <p class="thanks" id="thanks">Ačiū! Netrukus atsiųsime jūsų sąrašą.</p>
-    </form>
-    <iframe name="eo_frame" id="eo_frame" title="" aria-hidden="true" tabindex="-1" style="display:none"></iframe>
+      <script async src="https://eocampaign1.com/form/96077088-fd69-11f1-a2c6-3b1e56587807.js" data-form="96077088-fd69-11f1-a2c6-3b1e56587807"></script>
+      <p class="consent-note">Spausdami „Gauti mano sąrašą“ sutinkate gauti savo sąrašą ir priminimus el. paštu. Duomenis naudojame tik šiam tikslui (<a href="privatumo-politika.html">privatumo politika</a>).</p>
+    </div>
   </div>
 
   <section id="sarasas" class="list">
@@ -176,19 +156,24 @@
 </footer>
 
 <script>
+  // Lithuanian placeholders, a date picker and button text for the EmailOctopus form
   (function () {
-    var form = document.getElementById('signup'), frame = document.getElementById('eo_frame'), sent = false;
-    form.addEventListener('submit', function () {
-      sent = true;
-      form.querySelector('button').disabled = true;
-    });
-    frame.addEventListener('load', function () {
-      if (!sent) return;
-      document.getElementById('thanks').style.display = 'block';
-      form.reset();
-      form.querySelector('button').disabled = false;
-      sent = false;
-    });
+    var labels = { field_3: 'Vardas (nebūtina)', field_0: 'El. paštas', field_4: 'Persikraustymo data', field_5: 'Miestas (pvz. Vilnius)', field_6: 'Perkate ar nuomojatės? (Perku / Nuomojuosi)', field_7: 'Butas ar namas? (Butas / Namas)' };
+    function tidy() {
+      var box = document.getElementById('signup'), done = false;
+      Object.keys(labels).forEach(function (n) {
+        var el = box.querySelector('[name="' + n + '"]');
+        if (!el) return;
+        done = true;
+        el.placeholder = labels[n];
+        if (n === 'field_4' && el.type !== 'date') { el.type = 'date'; el.required = true; }
+        if (n === 'field_5' || n === 'field_6' || n === 'field_7') el.required = true;
+      });
+      var btn = box.querySelector('[type=submit]');
+      if (btn) { if (btn.tagName === 'INPUT') btn.value = 'Gauti mano sąrašą'; else btn.textContent = 'Gauti mano sąrašą'; }
+      return done;
+    }
+    var tries = 0, t = setInterval(function () { if (tidy() || ++tries > 50) clearInterval(t); }, 200);
   })();
 </script>
 </body>
