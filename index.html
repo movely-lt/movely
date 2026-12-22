@@ -60,6 +60,19 @@
   .btn-amber{background:var(--amber);color:var(--ink);font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px;text-decoration:none}
   footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--muted)}
   footer a{color:var(--muted)}
+  .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--green);transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:720px){
+    header .wrap{flex-wrap:nowrap;position:relative}
+    .menu-btn{display:flex}
+    nav{display:none;position:absolute;top:calc(100% - 12px);left:16px;right:16px;z-index:50;flex-direction:column;gap:2px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(19,32,30,.14);font-size:17px}
+    nav.open{display:flex}
+    nav a{padding:14px 12px;border-radius:10px}
+    nav a:hover,nav a:focus{background:var(--soft)}
+  }
 </style>
 </head>
 <body>
@@ -74,7 +87,8 @@
       </svg>
       <span>movely</span>
     </a>
-    <nav>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu">
       <a href="#kaip">Kaip tai veikia</a>
       <a href="#sarasas">Kontrolinis sąrašas</a>
       <a href="#partneriams">Partneriams</a>
@@ -192,6 +206,17 @@
       btn.disabled = false;
     });
   })();
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('menu');
+  if(!btn||!nav) return;
+  function setOpen(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target)&&e.target!==btn)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+})();
 </script>
 </body>
 </html>
