@@ -73,6 +73,8 @@
   .buy{background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 20px;border-radius:12px;white-space:nowrap}
   .buy:hover{background:#0A3530}
   .packs-note{margin:20px 0 0;font-size:14px;color:var(--muted)}
+  .band.band-soft{background:var(--soft);color:var(--ink)}
+  .band.band-soft span{color:#3E4A48}
   .partners{padding-bottom:72px}
   .band{background:var(--green);color:#fff;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
   .band div{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -112,7 +114,7 @@
     <nav id="menu">
       <a href="#kaip">Kaip tai veikia</a>
       <a href="#sarasas">Kontrolinis sąrašas</a>
-      <a href="#rinkiniai">Gidai ir šablonai</a>
+      <a href="/gidai/">Gidai ir šablonai</a>
       <a href="#partneriams">Partneriams</a>
     </nav>
   </div>
@@ -194,59 +196,13 @@
   </section>
 
   <section id="rinkiniai" class="wrap packs">
-    <div class="packs-intro">
-      <span class="pill">Gidai ir šablonai</span>
-      <h2>Pasiruoškite ramiai: viskas vienoje vietoje</h2>
-      <p>Išsamūs gidai lietuvių kalba, dokumentų šablonai ir persikraustymo planuoklis. Nereikės ieškoti informacijos dešimtyje skirtingų vietų.</p>
-      <p><strong>Gaunate PDF failus el. paštu iškart po apmokėjimo.</strong> Atsispausdinkite arba naudokite telefone.</p>
+    <div class="band band-soft">
+      <div>
+        <strong>Reikia daugiau nei sąrašo?</strong>
+        <span>Išsamūs gidai, dokumentų šablonai ir planuoklis nuomininkams ir būsto pirkėjams. PDF – iškart po apmokėjimo.</span>
+      </div>
+      <a href="/gidai/" class="btn-amber">Peržiūrėti gidus</a>
     </div>
-    <div class="packs-grid">
-      <article class="pack">
-        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="img/rinkinys-nuomininko.webp" alt="Movely nuomininko paketas: gidas, planuoklis ir dėžių etiketės" width="900" height="416" loading="lazy"></div>
-        <h3>Nuomininko paketas</h3>
-        <p class="for">Nuomojatės būstą</p>
-        <ul>
-          <li><span>Nuomininko gidas ir dokumentai<small>24 psl.: nuo paieškos iki užstato atgavimo, nuomos sutarties šablonas, perdavimo aktas</small></span></li>
-          <li><span>Persikraustymo planuoklis<small>11 psl.: darbų planas savaitėmis, biudžetas, komunalinės paslaugos</small></span></li>
-          <li><span>Dėžių etiketės<small>14 psl.: spalvotos etiketės 10 kambarių ir dėžių registras</small></span></li>
-        </ul>
-        <div class="pack-foot">
-          <div class="price">11 €<small>PDF, iškart po apmokėjimo</small></div>
-          <a class="buy" href="https://buy.stripe.com/5kQ6oI4BL8pr6EhepVfMA00" data-pack="nuomininko">Įsigyti PDF</a>
-        </div>
-      </article>
-      <article class="pack">
-        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="img/rinkinys-pirkejo.webp" alt="Movely pirkėjo paketas: gidas, planuoklis ir dėžių etiketės" width="900" height="416" loading="lazy"></div>
-        <h3>Pirkėjo paketas</h3>
-        <p class="for">Perkate butą ar namą</p>
-        <ul>
-          <li><span>Būsto pirkėjo gidas<small>18 psl.: 12 skyrių nuo biudžeto ir paskolos iki notaro ir raktų, apžiūros sąrašas, išlaidų skaičiuoklė</small></span></li>
-          <li><span>Persikraustymo planuoklis<small>11 psl.: darbų planas savaitėmis, biudžetas, komunalinės paslaugos</small></span></li>
-          <li><span>Dėžių etiketės<small>14 psl.: spalvotos etiketės 10 kambarių ir dėžių registras</small></span></li>
-        </ul>
-        <div class="pack-foot">
-          <div class="price">14 €<small>PDF, iškart po apmokėjimo</small></div>
-          <a class="buy" href="https://buy.stripe.com/3cI14ogkt7ln7Il95BfMA03" data-pack="pirkejo">Įsigyti PDF</a>
-        </div>
-      </article>
-      <article class="pack best">
-        <span class="badge">Naudingiausia</span>
-        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="img/rinkinys-pilnas.webp" alt="Movely pilnas paketas: visi keturi leidiniai" width="900" height="377" loading="lazy"></div>
-        <h3>Pilnas paketas</h3>
-        <p class="for">Visi 4 leidiniai</p>
-        <ul>
-          <li><span>Nuomininko gidas ir dokumentai<small>24 psl.</small></span></li>
-          <li><span>Būsto pirkėjo gidas<small>18 psl.</small></span></li>
-          <li><span>Persikraustymo planuoklis<small>11 psl.</small></span></li>
-          <li><span>Dėžių etiketės<small>14 psl.</small></span></li>
-        </ul>
-        <div class="pack-foot">
-          <div class="price">18 €<small>PDF, iškart po apmokėjimo</small></div>
-          <a class="buy" href="https://buy.stripe.com/5kQ8wQ3xH5df2o195BfMA02" data-pack="pilnas">Įsigyti PDF</a>
-        </div>
-      </article>
-    </div>
-    <p class="packs-note">Informacija atnaujinta 2026 m. gruodžio mėn. Gidai yra informacinio pobūdžio ir nėra teisinė konsultacija. Perkant taikomos <a href="pirkimo-taisykles.html">pirkimo taisyklės</a>.</p>
   </section>
 
   <section id="partneriams" class="wrap partners">

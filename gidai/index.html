@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gidai ir šablonai persikraustymui – Movely</title>
+<meta name="description" content="Nuomininko gidas su nuomos sutarties šablonu, būsto pirkėjo gidas, persikraustymo planuoklis ir dėžių etiketės. PDF lietuvių kalba, iškart po apmokėjimo.">
+<link rel="canonical" href="https://movely.lt/gidai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0F4C45;--amber:#F2A33A;--soft:#E4EEEA;--bg:#F7F6F2;--ink:#13201E;--muted:#4A5654;--line:#CDD6D3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.5}
+  a{color:var(--green)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo span{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--green)}
+  nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:600}
+  nav a{color:var(--ink);text-decoration:none}
+  nav a:hover{color:var(--green)}
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:72px}
+  .hero-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
+  .pill{align-self:flex-start;background:var(--soft);color:var(--green);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px}
+  h1{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+  .lead{margin:0;font-size:19px;line-height:1.6;color:#3E4A48}
+  .ticks{display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:600;color:#3E4A48}
+  form{flex:1 1 380px;min-width:0;background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(19,32,30,.06)}
+  form h2{margin:0;font-size:22px;font-weight:800}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  input,select,button{font:inherit}
+  input[type=text],input[type=date],input[type=email],select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+  .consent{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;font-weight:500;color:var(--muted)}
+  .consent input{width:20px;height:20px;margin-top:1px;flex:none}
+  .btn{height:52px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  .btn:hover{background:#0A3530}
+  .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .error{display:none;margin:0;font-size:15px;font-weight:600;color:#B42318}
+  form{position:relative}
+  .thanks{display:none;margin:0;font-size:15px;font-weight:600;color:var(--green)}
+  section h2{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em}
+  .list{background:#fff;padding:72px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+  .card{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+  .card strong{font-size:17px}
+  .card span{font-size:15px;color:var(--muted)}
+  .how{padding-top:72px;padding-bottom:72px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+  .step{display:flex;flex-direction:column;gap:10px}
+  .num{width:44px;height:44px;border-radius:12px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .step strong{font-size:19px}
+  .step span{font-size:16px;color:var(--muted)}
+  .packs{padding-top:72px;padding-bottom:72px}
+  .packs-intro{max-width:720px;display:flex;flex-direction:column;gap:14px}
+  .packs-intro p{margin:0;font-size:18px;color:#3E4A48}
+  .packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:36px;align-items:stretch}
+  .pack{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;position:relative;box-shadow:0 1px 2px rgba(19,32,30,.06)}
+  .pack.best{outline:2px solid var(--amber)}
+  .badge{position:absolute;z-index:2;top:16px;right:16px;background:var(--amber);color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+  .pack-img{position:relative;background:linear-gradient(180deg,var(--soft),#F2F6F4);border-radius:16px;padding:28px 12px 16px;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:16/10}
+  .pdf-tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 10px;border-radius:999px;box-shadow:0 1px 2px rgba(19,32,30,.1)}
+  .pack-img img{width:100%;height:auto;display:block}
+  .pack h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .pack .for{margin:-8px 0 0;font-size:15px;color:var(--muted)}
+  .pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+  .pack li{display:flex;gap:10px} .pack li::before{content:"✓";color:var(--green);font-weight:800}
+  .pack li small{display:block;color:var(--muted);font-size:14px}
+  .pack-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .price small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .buy{background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 20px;border-radius:12px;white-space:nowrap}
+  .buy:hover{background:#0A3530}
+  .packs-note{margin:20px 0 0;font-size:14px;color:var(--muted)}
+  .partners{padding-bottom:72px}
+  .band{background:var(--green);color:#fff;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .band div{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .band strong{font-size:22px}
+  .band span{font-size:16px;color:#D6E6E1}
+  .btn-amber{background:var(--amber);color:var(--ink);font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px;text-decoration:none}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--green);transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:720px){
+    header .wrap{flex-wrap:nowrap;position:relative}
+    .menu-btn{display:flex}
+    nav{display:none;position:absolute;top:calc(100% - 12px);left:16px;right:16px;z-index:50;flex-direction:column;gap:2px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(19,32,30,.14);font-size:17px}
+    nav.open{display:flex}
+    nav a{padding:14px 12px;border-radius:10px}
+    nav a:hover,nav a:focus{background:var(--soft)}
+  }
+
+  nav a[aria-current="page"]{color:var(--green)}
+  .ghero{padding-top:40px;padding-bottom:8px;display:flex;flex-direction:column;gap:18px}
+  .ghero > *{max-width:780px}
+  .ghero p{margin:0;font-size:19px;line-height:1.6;color:#3E4A48}
+  .gpacks{padding-top:24px;padding-bottom:72px}
+  .inside{background:#fff;padding:72px 0}
+  .inside .intro{margin:12px 0 0;font-size:17px;color:#3E4A48;max-width:720px}
+  .guide{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:28px;padding:36px 0;border-top:1px solid #E2E0D8}
+  .guide:first-of-type{border-top:0}
+  .guide h3{margin:0 0 8px;font-size:22px;font-weight:800}
+  .guide p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+  .guide ul{margin:0;padding-left:18px;font-size:15px;color:#3E4A48;display:flex;flex-direction:column;gap:4px}
+  .thumbs{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}
+  .thumbs a{flex:0 0 auto;display:block;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(19,32,30,.12);background:#fff}
+  .thumbs img{display:block;height:260px;width:auto}
+  .faq{padding-top:72px;padding-bottom:72px}
+  .faq > *{max-width:860px}
+  .faq details{background:#fff;border-radius:16px;padding:18px 22px;margin-top:12px}
+  .faq summary{font-weight:700;font-size:17px;cursor:pointer}
+  .faq details p{margin:10px 0 0;color:#3E4A48;font-size:16px}
+  .faq h2{margin-bottom:12px}
+  @media (max-width:720px){.guide{grid-template-columns:1fr}.thumbs img{height:220px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Movely pradžia">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#0F4C45"/>
+        <path d="M11 47 V30 L21.5 21 L32 30 V47 M32 30 L42.5 21 L53 30 V47" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="42.5" cy="38" r="3.6" fill="#F2A33A"/>
+      </svg>
+      <span>movely</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu">
+      <a href="/#kaip">Kaip tai veikia</a>
+      <a href="/#sarasas">Kontrolinis sąrašas</a>
+      <a href="/gidai/" aria-current="page">Gidai ir šablonai</a>
+      <a href="/#partneriams">Partneriams</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap ghero">
+    <span class="pill">Gidai ir šablonai</span>
+    <h1>Pasiruoškite ramiai: viskas vienoje vietoje</h1>
+    <p>Išsamūs gidai lietuvių kalba, dokumentų šablonai ir persikraustymo planuoklis. Nereikės ieškoti informacijos dešimtyje skirtingų vietų.</p>
+    <p><strong>Gaunate PDF failus iškart po apmokėjimo.</strong> Atsispausdinkite arba naudokite telefone.</p>
+  </section>
+
+  <section class="wrap gpacks">
+    <div class="packs-grid">
+      <article class="pack">
+        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="/img/rinkinys-nuomininko.webp" alt="Movely nuomininko paketas: gidas, planuoklis ir dėžių etiketės" width="900" height="416" loading="lazy"></div>
+        <h3>Nuomininko paketas</h3>
+        <p class="for">Nuomojatės būstą</p>
+        <ul>
+          <li><span>Nuomininko gidas ir dokumentai<small>24 psl.: nuo paieškos iki užstato atgavimo, nuomos sutarties šablonas, perdavimo aktas</small></span></li>
+          <li><span>Persikraustymo planuoklis<small>11 psl.: darbų planas savaitėmis, biudžetas, komunalinės paslaugos</small></span></li>
+          <li><span>Dėžių etiketės<small>14 psl.: spalvotos etiketės 10 kambarių ir dėžių registras</small></span></li>
+        </ul>
+        <div class="pack-foot">
+          <div class="price">11 €<small>PDF, iškart po apmokėjimo</small></div>
+          <a class="buy" href="https://buy.stripe.com/5kQ6oI4BL8pr6EhepVfMA00" data-pack="nuomininko">Įsigyti PDF</a>
+        </div>
+      </article>
+      <article class="pack">
+        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="/img/rinkinys-pirkejo.webp" alt="Movely pirkėjo paketas: gidas, planuoklis ir dėžių etiketės" width="900" height="416" loading="lazy"></div>
+        <h3>Pirkėjo paketas</h3>
+        <p class="for">Perkate butą ar namą</p>
+        <ul>
+          <li><span>Būsto pirkėjo gidas<small>18 psl.: 12 skyrių nuo biudžeto ir paskolos iki notaro ir raktų, apžiūros sąrašas, išlaidų skaičiuoklė</small></span></li>
+          <li><span>Persikraustymo planuoklis<small>11 psl.: darbų planas savaitėmis, biudžetas, komunalinės paslaugos</small></span></li>
+          <li><span>Dėžių etiketės<small>14 psl.: spalvotos etiketės 10 kambarių ir dėžių registras</small></span></li>
+        </ul>
+        <div class="pack-foot">
+          <div class="price">14 €<small>PDF, iškart po apmokėjimo</small></div>
+          <a class="buy" href="https://buy.stripe.com/3cI14ogkt7ln7Il95BfMA03" data-pack="pirkejo">Įsigyti PDF</a>
+        </div>
+      </article>
+      <article class="pack best">
+        <span class="badge">Naudingiausia</span>
+        <div class="pack-img"><span class="pdf-tag">Skaitmeninis · PDF</span><img src="/img/rinkinys-pilnas.webp" alt="Movely pilnas paketas: visi keturi leidiniai" width="900" height="377" loading="lazy"></div>
+        <h3>Pilnas paketas</h3>
+        <p class="for">Visi 4 leidiniai</p>
+        <ul>
+          <li><span>Nuomininko gidas ir dokumentai<small>24 psl.</small></span></li>
+          <li><span>Būsto pirkėjo gidas<small>18 psl.</small></span></li>
+          <li><span>Persikraustymo planuoklis<small>11 psl.</small></span></li>
+          <li><span>Dėžių etiketės<small>14 psl.</small></span></li>
+        </ul>
+        <div class="pack-foot">
+          <div class="price">18 €<small>PDF, iškart po apmokėjimo</small></div>
+          <a class="buy" href="https://buy.stripe.com/5kQ8wQ3xH5df2o195BfMA02" data-pack="pilnas">Įsigyti PDF</a>
+        </div>
+      </article>
+    </div>
+    
+    <p class="packs-note">Informacija atnaujinta 2026 m. gruodžio mėn. Gidai yra informacinio pobūdžio ir nėra teisinė konsultacija. Perkant taikomos <a href="/pirkimo-taisykles.html">pirkimo taisyklės</a>.</p>
+  </section>
+
+  <section class="inside">
+    <div class="wrap">
+      <h2>Pažiūrėkite, kas viduje</h2>
+      <p class="intro">Keli puslapiai iš kiekvieno leidinio. Spustelėkite, kad padidintumėte.</p>
+
+      <div class="guide">
+        <div>
+          <h3>Nuomininko gidas ir dokumentai</h3>
+          <p>24 psl. · nuomojantiems būstą</p>
+          <ul>
+            <li>11 skyrių: nuo paieškos ir apžiūros iki užstato atgavimo</li>
+            <li>Kaip atpažinti sukčius ir patikrinti savininką</li>
+            <li>Nuomos sutarties šablonas (14 skyrių)</li>
+            <li>Priėmimo–perdavimo aktas, skaitiklių lapas, pranešimų šablonai</li>
+          </ul>
+        </div>
+        <div class="thumbs"><a href="/img/psl/nuomininko-3.webp" target="_blank" rel="noopener"><img src="/img/psl/nuomininko-3.webp" alt="Nuomininko gidas: puslapio pavyzdys"></a><a href="/img/psl/nuomininko-7.webp" target="_blank" rel="noopener"><img src="/img/psl/nuomininko-7.webp" alt="Nuomininko gidas: puslapio pavyzdys"></a><a href="/img/psl/nuomininko-17.webp" target="_blank" rel="noopener"><img src="/img/psl/nuomininko-17.webp" alt="Nuomininko gidas: puslapio pavyzdys"></a></div>
+      </div>
+
+      <div class="guide">
+        <div>
+          <h3>Būsto pirkėjo gidas</h3>
+          <p>18 psl. · perkantiems butą ar namą</p>
+          <ul>
+            <li>12 skyrių: biudžetas, paskola, paieška, apžiūra, derybos, notaras</li>
+            <li>Apžiūros kontrolinis sąrašas ir klausimai pardavėjui</li>
+            <li>Preliminariosios sutarties kontrolinis sąrašas</li>
+            <li>Papildomų išlaidų skaičiuoklė ir sąvokų žodynėlis</li>
+          </ul>
+        </div>
+        <div class="thumbs"><a href="/img/psl/pirkejo-4.webp" target="_blank" rel="noopener"><img src="/img/psl/pirkejo-4.webp" alt="Būsto pirkėjo gidas: puslapio pavyzdys"></a><a href="/img/psl/pirkejo-14.webp" target="_blank" rel="noopener"><img src="/img/psl/pirkejo-14.webp" alt="Būsto pirkėjo gidas: puslapio pavyzdys"></a><a href="/img/psl/pirkejo-17.webp" target="_blank" rel="noopener"><img src="/img/psl/pirkejo-17.webp" alt="Būsto pirkėjo gidas: puslapio pavyzdys"></a></div>
+      </div>
+
+      <div class="guide">
+        <div>
+          <h3>Persikraustymo planuoklis</h3>
+          <p>11 psl. · visiems, kas kraustosi</p>
+          <ul>
+            <li>Darbų planas savaitėmis iki persikraustymo</li>
+            <li>Kaip išsirinkti perkraustymo įmonę ir supakuoti daiktus</li>
+            <li>Komunalinės paslaugos pagal miestą</li>
+            <li>Biudžetas, paslaugų sekiklis ir kontaktai</li>
+          </ul>
+        </div>
+        <div class="thumbs"><a href="/img/psl/planuoklis-2.webp" target="_blank" rel="noopener"><img src="/img/psl/planuoklis-2.webp" alt="Persikraustymo planuoklis: puslapio pavyzdys"></a><a href="/img/psl/planuoklis-6.webp" target="_blank" rel="noopener"><img src="/img/psl/planuoklis-6.webp" alt="Persikraustymo planuoklis: puslapio pavyzdys"></a></div>
+      </div>
+
+      <div class="guide">
+        <div>
+          <h3>Dėžių etiketės</h3>
+          <p>14 psl. · spausdinamos etiketės</p>
+          <ul>
+            <li>Spalvotos etiketės kiekvienam kambariui</li>
+            <li>Specialūs ženklai: „Dūžta“, „Atidaryti pirma“, „Sunku“</li>
+            <li>Dėžių registras, kad niekas nepasimestų</li>
+          </ul>
+        </div>
+        <div class="thumbs"><a href="/img/psl/etiketes-4.webp" target="_blank" rel="noopener"><img src="/img/psl/etiketes-4.webp" alt="Dėžių etiketės: puslapio pavyzdys"></a><a href="/img/psl/etiketes-13.webp" target="_blank" rel="noopener"><img src="/img/psl/etiketes-13.webp" alt="Dėžių etiketės: puslapio pavyzdys"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Dažni klausimai</h2>
+    <details><summary>Ar tai spausdinta knyga?</summary><p>Ne. Visi leidiniai yra PDF failai. Fiziškai niekas nesiunčiama – failus gaunate iškart po apmokėjimo.</p></details>
+    <details><summary>Kaip gausiu failus?</summary><p>Iškart po apmokėjimo atsidaro puslapis su atsisiuntimo nuorodomis. Kvitą atsiunčiame el. paštu. Jei kas nors nepavyko, parašykite <a href="mailto:info@movely.lt">info@movely.lt</a> – failus atsiųsime el. paštu.</p></details>
+    <details><summary>Ar galiu naudoti telefone ir spausdinti?</summary><p>Taip. PDF atsidaro bet kuriame telefone ar kompiuteryje, o kontrolinius sąrašus, šablonus ir etiketes galite atsispausdinti tiek kartų, kiek reikia.</p></details>
+    <details><summary>Kokį paketą rinktis?</summary><p>Jei nuomojatės – Nuomininko paketą, jei perkate – Pirkėjo paketą. Pilnas paketas tinka, jei dabar nuomojatės, bet planuojate pirkti.</p></details>
+    <details><summary>Ar informacija aktuali?</summary><p>Informacija atnaujinta 2026 m. gruodžio mėn. pagal galiojančius teisės aktus. Gidai yra informacinio pobūdžio ir nėra teisinė konsultacija.</p></details>
+    <details><summary>Ar galiu grąžinti pirkinį?</summary><p>Kadangi failai pateikiami iškart, 14 dienų teisė atsisakyti sutarties netaikoma (tai patvirtinate apmokėdami). Tačiau jei failas sugadintas ar neatitinka aprašymo – pakeisime jį arba grąžinsime pinigus. Daugiau – <a href="/pirkimo-taisykles.html">pirkimo taisyklėse</a>.</p></details>
+    <details><summary>Ar mokėjimas saugus?</summary><p>Mokėjimus priima Stripe. Kortelės duomenys įvedami Stripe puslapyje – mes jų negauname. Galima mokėti kortele, „Apple Pay“ ar „Google Pay“.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Movely · movely.lt</span>
+    <span><a href="mailto:info@movely.lt">info@movely.lt</a> · <a href="/privatumo-politika.html">Privatumo politika</a> · <a href="/slapuku-politika.html">Slapukų politika</a> · <a href="/pirkimo-taisykles.html">Pirkimo taisyklės</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('menu');
+  if(!btn||!nav) return;
+  function setOpen(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target)&&e.target!==btn)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+})();
+</script>
+</body>
+</html>
