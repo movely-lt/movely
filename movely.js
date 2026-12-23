@@ -1,6 +1,6 @@
 /* Slapukų sutikimas ir „Google Analytics“. Analitika įkeliama tik gavus sutikimą. */
 (function () {
-  var GA_ID = ''; // „Google Analytics“ Measurement ID (G-…). Kol tuščias, juosta nerodoma ir niekas nerenkama.
+  var GA_ID = 'G-PNHPCRYKP1'; // „Google Analytics“ Measurement ID. Jei tuščias, juosta nerodoma ir niekas nerenkama.
   var KEY = 'movely-slapukai';
   var YEAR = 365 * 24 * 60 * 60;
   var loaded = false, bar = null, opener = null;
