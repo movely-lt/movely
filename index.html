@@ -81,6 +81,19 @@
   .band strong{font-size:22px}
   .band span{font-size:16px;color:#D6E6E1}
   .btn-amber{background:var(--amber);color:var(--ink);font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px;text-decoration:none}
+  .duo{padding-top:24px;padding-bottom:72px}
+  .duo-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  .duo-guides{background:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;box-shadow:0 1px 2px rgba(19,32,30,.06)}
+  .duo-guides h3,.duo-partners h3{margin:12px 0 8px;font-size:22px;font-weight:800}
+  .duo-partners h3{margin-top:0}
+  .duo-guides p,.duo-partners p{margin:0 0 18px;color:#3E4A48;font-size:16px}
+  .duo-img{background:linear-gradient(180deg,var(--soft),#F2F6F4);border-radius:14px;padding:18px 8px}
+  .duo-img img{width:100%;height:auto;display:block}
+  .duo-partners{background:var(--soft);border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .btn-green{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:16px;padding:15px 22px;border-radius:12px;text-decoration:none}
+  .btn-green:hover{background:#0A3530}
+  @media (max-width:900px){.duo-grid{grid-template-columns:1fr}}
+  @media (max-width:520px){.duo-guides{grid-template-columns:1fr}}
   footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--muted)}
   footer a{color:var(--muted)}
   .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
@@ -195,23 +208,22 @@
     </div>
   </section>
 
-  <section id="rinkiniai" class="wrap packs">
-    <div class="band band-soft">
-      <div>
-        <strong>Reikia daugiau nei sąrašo?</strong>
-        <span>Išsamūs gidai, dokumentų šablonai ir planuoklis nuomininkams ir būsto pirkėjams. PDF – iškart po apmokėjimo.</span>
+  <section class="wrap duo">
+    <div class="duo-grid">
+      <div class="duo-guides" id="rinkiniai">
+        <div>
+          <span class="pill">Gidai ir šablonai</span>
+          <h3>Reikia daugiau nei sąrašo?</h3>
+          <p>Išsamūs PDF gidai nuomininkams ir būsto pirkėjams.</p>
+          <a class="btn-green" href="/gidai/">Peržiūrėti gidus</a>
+        </div>
+        <div class="duo-img"><img src="img/rinkinys-pilnas.webp" alt="Movely gidai ir šablonai" width="900" height="377" loading="lazy"></div>
       </div>
-      <a href="/gidai/" class="btn-amber">Peržiūrėti gidus</a>
-    </div>
-  </section>
-
-  <section id="partneriams" class="wrap partners">
-    <div class="band">
-      <div>
-        <strong>Jūsų persikraustymo gidas.</strong>
-        <span>Geriausi partnerių pasiūlymai.</span>
+      <div class="duo-partners" id="partneriams">
+        <h3>Jūsų persikraustymo gidas.</h3>
+        <p>Geriausi partnerių pasiūlymai.</p>
+        <a href="mailto:info@movely.lt?subject=Partneryst%C4%97" class="btn-amber">Tapti partneriu</a>
       </div>
-      <a href="mailto:info@movely.lt?subject=Partneryst%C4%97" class="btn-amber">Tapti partneriu</a>
     </div>
   </section>
 </main>
