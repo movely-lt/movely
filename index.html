@@ -110,6 +110,7 @@
     nav a:hover,nav a:focus{background:var(--soft)}
   }
 </style>
+<script src="/movely.js" defer></script>
 </head>
 <body>
 
@@ -232,7 +233,7 @@
 <footer>
   <div class="wrap">
     <span>© 2027 Movely · movely.lt</span>
-    <span><a href="mailto:info@movely.lt">info@movely.lt</a> · <a href="privatumo-politika.html">Privatumo politika</a> · <a href="slapuku-politika.html">Slapukų politika</a> · <a href="pirkimo-taisykles.html">Pirkimo taisyklės</a></span>
+    <span><a href="mailto:info@movely.lt">info@movely.lt</a> · <a href="privatumo-politika.html">Privatumo politika</a> · <a href="slapuku-politika.html">Slapukų politika</a> · <a href="/slapuku-politika.html#nustatymai" data-slapukai>Slapukų nustatymai</a> · <a href="pirkimo-taisykles.html">Pirkimo taisyklės</a></span>
   </div>
 </footer>
 
@@ -247,7 +248,7 @@
       form.querySelectorAll('[name]').forEach(function (el) { body.set(el.name, el.value); });
       try {
         var res = await (await fetch(form.action, { method: 'POST', mode: 'cors', cache: 'no-cache', body: body })).json();
-        if (res && res.success) { thanks.style.display = 'block'; form.reset(); }
+        if (res && res.success) { thanks.style.display = 'block'; form.reset(); if (window.movelyTrack) window.movelyTrack('generate_lead'); }
         else { error.style.display = 'block'; console.log('EmailOctopus:', res); }
       } catch (err) { error.style.display = 'block'; console.log(err); }
       btn.disabled = false;

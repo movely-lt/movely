@@ -17,9 +17,13 @@
   h1{margin:0 0 8px;font-size:36px;line-height:1.15;letter-spacing:-.02em}
   h2{margin:32px 0 8px;font-size:20px}
   .date{color:#4A5654;font-size:14px;margin:0 0 24px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid #E2E0D8;vertical-align:top}
+  th{background:#F7F6F2}
   footer{padding:0 0 40px;font-size:14px;color:#4A5654}
   @media (max-width:600px){main{padding:24px}}
 </style>
+<script src="/movely.js" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -29,28 +33,36 @@
 <div class="wrap">
 <main>
   <h1>Slapukų politika</h1>
-  <p class="date">Galioja nuo 2027 m. sausio 1 d.</p>
+  <p class="date">Galioja nuo 2026 m. gruodžio 23 d.</p>
 
   <h2>1. Kas yra slapukai</h2>
   <p>Slapukai – tai maži tekstiniai failai, kuriuos svetainė išsaugo jūsų naršyklėje, kad atsimintų tam tikrą informaciją.</p>
 
   <h2>2. Kokius slapukus naudojame</h2>
-  <p><strong>Movely.lt šiuo metu nenaudoja jokių slapukų</strong> – nei reklaminių, nei stebėjimo, nei analitinių. Lankytojų statistikai, jei ją naudojame, pasirenkame sprendimus be slapukų, kurie neidentifikuoja jūsų asmeniškai.</p>
+  <p>Movely.lt naudoja tik analitinius „Google Analytics“ slapukus, ir <strong>tik jei su jais sutinkate</strong>. Kol nesutikote, šie slapukai neįrašomi ir „Google Analytics“ neįkeliama. Reklaminių slapukų nenaudojame.</p>
+  <table>
+    <tr><th>Pavadinimas</th><th>Paskirtis</th><th>Galiojimas</th></tr>
+    <tr><td>_ga</td><td>Atskirti vieną lankytoją nuo kito („Google Analytics“)</td><td>Iki 12 mėnesių nuo paskutinio apsilankymo</td></tr>
+    <tr><td>_ga_&lt;kodas&gt;</td><td>Išsaugoti apsilankymo būseną („Google Analytics“)</td><td>Iki 12 mėnesių nuo paskutinio apsilankymo</td></tr>
+  </table>
+  <p>Statistika parodo, kurie puslapiai skaitomi, iš kur ateina lankytojai, kiek kartų paspaudžiami pirkimo mygtukai ir kiek žmonių užsisako sąrašą. Jūsų vardo ir el. pašto adreso „Google Analytics“ neperduodame.</p>
+  <p>Jūsų pasirinkimą (sutinkate ar ne) įsimename naršyklės vietinėje saugykloje įrašu „movely-slapukai“. Jis būtinas, kad neklaustume kiekviename puslapyje. Po 12 mėnesių paklausime iš naujo.</p>
   <p>Svetainė įkelia šriftus iš „Google Fonts“. Tam jūsų naršyklė perduoda „Google“ savo IP adresą, tačiau slapukai neįrašomi.</p>
 
   <h2>3. Partnerių svetainės</h2>
   <p>Spustelėję partnerio pasiūlymą, pereinate į partnerio svetainę. Ji gali naudoti savo slapukus, įskaitant tuos, kurie žymi, kad atėjote iš Movely. Juos reglamentuoja partnerio slapukų politika.</p>
 
-  <h2>4. Kaip valdyti slapukus</h2>
-  <p>Slapukus bet kada galite ištrinti arba užblokuoti savo naršyklės nustatymuose.</p>
+  <h2 id="nustatymai">4. Kaip valdyti slapukus</h2>
+  <p>Savo pasirinkimą bet kada galite pakeisti: <a href="#nustatymai" data-slapukai>atidaryti slapukų nustatymus</a>. Ta pati nuoroda yra ir svetainės puslapių apačioje. Atšaukus sutikimą, „Google Analytics“ slapukai ištrinami.</p>
+  <p>Slapukus taip pat bet kada galite ištrinti arba užblokuoti savo naršyklės nustatymuose.</p>
 
   <h2>5. Pakeitimai</h2>
-  <p>Jei pradėsime naudoti slapukus, kuriems reikia jūsų sutikimo, prieš juos įrašydami paprašysime sutikimo ir atnaujinsime šią politiką.</p>
+  <p>Jei pradėsime naudoti kitus slapukus, kuriems reikia jūsų sutikimo, prieš juos įrašydami paprašysime sutikimo ir atnaujinsime šią politiką.</p>
 
   <p>Klausimai: <a href="mailto:info@movely.lt">info@movely.lt</a>. Daugiau apie asmens duomenis – <a href="privatumo-politika.html">privatumo politikoje</a>.</p>
 </main>
 </div>
 
-<footer class="wrap">© 2027 Movely · <a href="/">movely.lt</a> · <a href="privatumo-politika.html">Privatumo politika</a></footer>
+<footer class="wrap">© 2027 Movely · <a href="/">movely.lt</a> · <a href="privatumo-politika.html">Privatumo politika</a> · <a href="/slapuku-politika.html#nustatymai" data-slapukai>Slapukų nustatymai</a></footer>
 </body>
 </html>
